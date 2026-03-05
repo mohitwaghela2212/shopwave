@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — ShopWave</title>
+  <meta name="description" content="Complete your purchase securely at ShopWave.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="checkout">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar always-solid" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">S</div>
+        <span class="nav-logo-text">ShopWave</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart-btn" aria-label="View cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count" aria-live="polite"></span>
+        </a>
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" role="dialog" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+  </div>
+
+  <main>
+
+    <!-- ===================== PAGE HEADER ===================== -->
+    <div class="dark-page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <a href="cart.html">Cart</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span class="current">Checkout</span>
+        </nav>
+
+        <!-- Progress steps -->
+        <div class="steps-bar" aria-label="Checkout progress">
+          <div class="step-item done">
+            <div class="step-circle"><i class="fa-solid fa-check" style="font-size:0.65rem;"></i></div>
+            <span>Cart</span>
+          </div>
+          <div class="step-line done"></div>
+          <div class="step-item active">
+            <div class="step-circle">2</div>
+            <span>Details</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item">
+            <div class="step-circle">3</div>
+            <span>Confirm</span>
+          </div>
+        </div>
+
+        <h1 class="section-title section-title-light">Checkout</h1>
+      </div>
+    </div>
+
+    <!-- ===================== CHECKOUT LAYOUT ===================== -->
+    <div class="container">
+      <div class="checkout-layout">
+
+        <!-- LEFT: Form + Confirmation -->
+        <div>
+
+          <!-- Order confirmation (shown after submit) -->
+          <div id="orderConfirmation" class="order-confirm" role="alert" aria-live="assertive">
+            <div class="confirm-ring"><i class="fa-solid fa-check"></i></div>
+            <h2 class="confirm-title">Order Confirmed!</h2>
+            <p class="confirm-sub">Thank you for your purchase. We've received your order and will begin processing it right away.</p>
+            <div class="confirm-num" id="orderIdDisplay">SW-XXXXXX</div>
+            <p style="color:var(--muted);font-size:0.88rem;margin-bottom:var(--s8);">A confirmation email will be sent to your inbox shortly.</p>
+            <a href="products.html" class="btn btn-primary"><i class="fa-solid fa-arrow-left"></i> Continue Shopping</a>
+          </div>
+
+          <!-- Checkout form -->
+          <div id="checkoutFormWrap">
+            <form id="checkoutForm" novalidate aria-label="Checkout form">
+
+              <!-- Contact info card -->
+              <div class="form-card">
+                <div class="form-card-header">
+                  <div class="form-card-icon"><i class="fa-solid fa-user"></i></div>
+                  <div class="form-card-title">Contact Information</div>
+                </div>
+                <div class="form-card-body">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="fullName">Full Name <span class="req">*</span></label>
+                      <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Jane Doe" required autocomplete="name" aria-required="true">
+                      <span class="field-error">Please enter your full name.</span>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="email">Email Address <span class="req">*</span></label>
+                      <input type="email" id="email" name="email" class="form-control" placeholder="jane@example.com" required autocomplete="email" aria-required="true">
+                      <span class="field-error">Please enter a valid email.</span>
+                    </div>
+                    <div class="form-group full">
+                      <label class="form-label" for="phone">Phone Number <span class="req">*</span></label>
+                      <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (555) 000-0000" required autocomplete="tel" aria-required="true">
+                      <span class="field-error">Please enter your phone number.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shipping address card -->
+              <div class="form-card">
+                <div class="form-card-header">
+                  <div class="form-card-icon"><i class="fa-solid fa-location-dot"></i></div>
+                  <div class="form-card-title">Shipping Address</div>
+                </div>
+                <div class="form-card-body">
+                  <div class="form-grid">
+                    <div class="form-group full">
+                      <label class="form-label" for="address">Street Address <span class="req">*</span></label>
+                      <input type="text" id="address" name="address" class="form-control" placeholder="123 Main Street, Apt 4B" required autocomplete="street-address" aria-required="true">
+                      <span class="field-error">Please enter your address.</span>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="city">City <span class="req">*</span></label>
+                      <input type="text" id="city" name="city" class="form-control" placeholder="New York" required autocomplete="address-level2" aria-required="true">
+                      <span class="field-error">Please enter your city.</span>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="state">State / Province</label>
+                      <input type="text" id="state" name="state" class="form-control" placeholder="NY" autocomplete="address-level1">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="zip">ZIP / Postal Code <span class="req">*</span></label>
+                      <input type="text" id="zip" name="zip" class="form-control" placeholder="10001" required autocomplete="postal-code" aria-required="true">
+                      <span class="field-error">Please enter your ZIP code.</span>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="country">Country</label>
+                      <select id="country" name="country" class="form-control" autocomplete="country">
+                        <option value="US" selected>United States</option>
+                        <option value="CA">Canada</option>
+                        <option value="GB">United Kingdom</option>
+                        <option value="AU">Australia</option>
+                        <option value="IN">India</option>
+                        <option value="DE">Germany</option>
+                        <option value="FR">France</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
+                    <div class="form-group full">
+                      <label class="form-label" for="notes">Order Notes <span style="color:var(--muted);font-weight:400;">(optional)</span></label>
+                      <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="Any special delivery instructions…" style="resize:vertical;"></textarea>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="place-order-btn">
+                    <i class="fa-solid fa-shield-halved"></i> Place Order Securely
+                  </button>
+                  <div class="secure-note" style="margin-top:var(--s5);">
+                    <i class="fa-solid fa-lock"></i> Your information is protected with 256-bit SSL encryption
+                  </div>
+                </div>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: Order summary -->
+        <aside class="checkout-summary-panel" aria-label="Order summary">
+          <div class="co-summary-head">
+            <div class="co-summary-title">Your Order</div>
+          </div>
+          <div class="co-summary-body">
+
+            <!-- Cart items — populated by JS -->
+            <div id="checkoutSummaryItems"></div>
+
+            <div class="sum-divider"></div>
+            <div class="sum-row"><span class="lbl">Subtotal</span><span class="val" id="checkoutSubtotal">$0.00</span></div>
+            <div class="sum-row"><span class="lbl">Shipping</span><span class="val" id="checkoutShipping">$0.00</span></div>
+            <div class="sum-row"><span style="font-size:0.75rem;color:var(--muted);"><i class="fa-solid fa-circle-info"></i> Free on orders over $50</span></div>
+            <div class="sum-divider"></div>
+            <div class="sum-total-row">
+              <span class="sum-total-lbl">Total</span>
+              <span class="sum-total-val" id="checkoutTotal">$0.00</span>
+            </div>
+
+            <!-- Guarantees -->
+            <div class="guarantee-pills">
+              <div class="guarantee-pill"><i class="fa-solid fa-rotate-left"></i> 30-day hassle-free returns</div>
+              <div class="guarantee-pill"><i class="fa-solid fa-lock"></i> Secure SSL checkout</div>
+              <div class="guarantee-pill"><i class="fa-solid fa-truck-fast"></i> Fast & tracked delivery</div>
+              <div class="guarantee-pill"><i class="fa-solid fa-headset"></i> 24/7 customer support</div>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===================== FOOTER (minimal) ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <a href="index.html" class="nav-logo" style="display:inline-flex;">
+          <div class="nav-logo-mark">S</div>
+          <span class="nav-logo-text">ShopWave</span>
+        </a>
+        <span style="font-size:0.8rem;">© 2025 ShopWave. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" aria-live="assertive"></div>
+  <script src="script.js"></script>
+</body>
+</html>

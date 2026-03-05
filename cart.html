@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — ShopWave</title>
+  <meta name="description" content="Review your cart, update quantities, and proceed to checkout.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="cart">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar always-solid" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">S</div>
+        <span class="nav-logo-text">ShopWave</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html" class="active">Cart</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart-btn" aria-label="View cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count" aria-live="polite"></span>
+        </a>
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" role="dialog" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html" class="active">Cart</a>
+  </div>
+
+  <main>
+
+    <!-- ===================== PAGE HEADER ===================== -->
+    <div class="dark-page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span class="current">Cart</span>
+        </nav>
+        <h1 class="section-title section-title-light">Shopping Cart</h1>
+        <p class="section-sub" style="color:rgba(255,255,255,0.45);">Review your items and proceed when ready.</p>
+      </div>
+    </div>
+
+    <!-- ===================== CART LAYOUT ===================== -->
+    <div class="container">
+      <div class="cart-layout">
+
+        <!-- LEFT: Cart items panel -->
+        <div>
+          <div class="cart-panel">
+            <div class="cart-panel-head">
+              <div class="cart-panel-title">
+                Your Items <span id="cartItemCount" style="font-family:var(--ff-body);font-size:0.9rem;color:var(--muted);font-weight:500;"></span>
+              </div>
+              <button id="clearCartBtn" class="clear-btn" aria-label="Clear cart">
+                <i class="fa-solid fa-trash-can"></i> Clear All
+              </button>
+            </div>
+
+            <!-- Empty state -->
+            <div id="cartEmpty" class="cart-empty" aria-live="polite">
+              <div class="cart-empty-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+              <h3>Your cart is empty</h3>
+              <p>Looks like you haven't added anything yet.</p>
+              <a href="products.html" class="btn btn-primary"><i class="fa-solid fa-arrow-left"></i> Start Shopping</a>
+            </div>
+
+            <!-- Cart item rows — built by script.js -->
+            <div id="cartItems" aria-label="Cart items" aria-live="polite"></div>
+          </div>
+
+          <div style="margin-top:var(--s6);">
+            <a href="products.html" style="color:var(--muted);font-size:0.88rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:color 0.15s;">
+              <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT: Order summary panel -->
+        <div id="summaryPanel" class="summary-panel" aria-label="Order summary">
+          <div class="summary-panel-head">
+            <div class="summary-panel-title">Order Summary</div>
+          </div>
+          <div class="summary-panel-body">
+            <div class="sum-row">
+              <span class="lbl">Subtotal</span>
+              <span class="val" id="cartSubtotal">$0.00</span>
+            </div>
+            <div class="sum-row">
+              <span class="lbl">Shipping</span>
+              <span class="val" id="cartShipping">$0.00</span>
+            </div>
+            <div class="sum-row">
+              <span style="font-size:0.75rem;color:var(--muted);">
+                <i class="fa-solid fa-circle-info"></i> Free on orders over $50
+              </span>
+            </div>
+            <div class="sum-divider"></div>
+            <div class="sum-total-row">
+              <span class="sum-total-lbl">Total</span>
+              <span class="sum-total-val" id="cartTotal">$0.00</span>
+            </div>
+
+            <!-- Promo code -->
+            <div class="promo-row">
+              <input type="text" class="promo-inp" placeholder="Promo code" aria-label="Promo code">
+              <button class="promo-apply">Apply</button>
+            </div>
+
+            <a href="checkout.html" class="checkout-cta">
+              Checkout <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <div class="secure-note">
+              <i class="fa-solid fa-lock"></i> Secured by SSL encryption
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="index.html" class="nav-logo" style="display:inline-flex;">
+            <div class="nav-logo-mark">S</div>
+            <span class="nav-logo-text">ShopWave</span>
+          </a>
+          <p class="footer-brand-desc">Your one-stop destination for premium products.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Shop</div>
+          <div class="footer-links">
+            <a href="products.html">All Products</a>
+            <a href="products.html">Electronics</a>
+            <a href="products.html">Fashion</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Support</div>
+          <div class="footer-links">
+            <a href="#">Help Center</a>
+            <a href="#">Returns</a>
+            <a href="#">Contact Us</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Payments</div>
+          <div class="pay-badges">
+            <span class="pay-badge">VISA</span>
+            <span class="pay-badge">MC</span>
+            <span class="pay-badge">PayPal</span>
+            <span class="pay-badge">Amex</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 ShopWave. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" aria-live="assertive"></div>
+  <script src="script.js"></script>
+</body>
+</html>
